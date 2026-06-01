@@ -1,0 +1,3 @@
+0 neutral
+1 feliz
+2 molesto

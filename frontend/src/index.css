@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:      #080a0e;
+    --surface: #0e1117;
+    --border:  rgba(255,255,255,0.07);
+    --text:    #e8eaf2;
+    --muted:   #5a6080;
+    --radius:  18px;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(40,60,120,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 30% at 80% 80%, rgba(20,50,80,.15) 0%, transparent 60%);
+}
+
+/* ── Topbar ───────────────────────────────────────────────────────────────── */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,10,14,.85);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1.35rem;
+    letter-spacing: -.5px;
+}
+.brand-icon { font-size: 1.5rem; opacity: .7; }
+.brand-name strong { font-weight: 700; }
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .35rem .9rem;
+    border-radius: 99px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    letter-spacing: .4px;
+}
+.badge .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+}
+.badge.online  .dot { background: #00e87c; box-shadow: 0 0 8px #00e87c; }
+.badge.offline .dot { background: #ff3b5c; }
+
+/* ── Layout ───────────────────────────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+.layout {
+    display: flex;
+    flex: 1;
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .layout { flex-direction: column; padding: 1rem; }
+}
+
+/* ── Video panel ─────────────────────────────────────────────────────────── */
+.video-panel {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.video-frame {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 0 60px var(--glow, rgba(140,190,255,.2));
+    transition: box-shadow .4s ease;
+    /* Maintain 16:9 */
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
+
+.webcam {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Corner decorations */
+.corner {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--accent, rgba(140,190,255,.8));
+    border-style: solid;
+    opacity: .9;
+}
+.corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.corner.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+.fps-badge {
+    position: absolute;
+    bottom: 14px; right: 14px;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: .75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent);
+}
+
+/* ── Info panel ──────────────────────────────────────────────────────────── */
+.info-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 260px;
+    max-width: 340px;
+}
+
+/* Emotion card */
+.emotion-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 0 40px var(--glow, transparent);
+    transition: box-shadow .4s ease;
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.emotion-card .label {
+    font-size: .7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .8rem;
+}
+
+.emoji {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: .5rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.5));
+}
+
+.emo-name {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    transition: color .3s ease;
+}
+
+.conf-track {
+    height: 6px;
+    background: rgba(255,255,255,.08);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: .5rem;
+}
+.conf-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.conf-pct {
+    font-size: .85rem;
+    font-weight: 600;
+    transition: color .3s ease;
+}
+
+/* Legend */
+.legend {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.leg-item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: .3rem .5rem;
+    border-radius: 8px;
+    transition: background .2s, color .2s;
+}
+.leg-item.active {
+    background: rgba(255,255,255,.05);
+    color: var(--text);
+}
+.leg-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--lc);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--lc);
+}
+.leg-item.active .leg-dot { box-shadow: 0 0 10px var(--lc); }
